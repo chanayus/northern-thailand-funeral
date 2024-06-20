@@ -14,7 +14,7 @@ const PageTimeline = () => {
       initial={{ opacity: 0, x: -25 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.75 }}
-      className={`fixed w-full h-full pointer-events-none flex items-center px-4 z-50`}
+      className={`fixed w-full h-full  pointer-events-none flex items-center px-4 z-50`}
     >
       <div>
         <img src="/images/timeline.svg" alt="" width="100" className="w-[6vw] drop-shadow max-w-[93px] mx-auto relative left-[-1px]" />

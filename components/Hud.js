@@ -52,9 +52,9 @@ const Hud = () => {
           <Castle setScrollEnd={setScrollEnd} scrollEnd={scrollEnd} showCastle={showCastle} />
         </div>
       </div>
-      <div className={`duration-1000 relative z-50 ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+      <div className={`duration-1000 mix-blend-difference relative z-50 ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
         <button onClick={() => mute()} className="fixed hover:opacity-80 top-[2%] right-[1%] z-50">
-          <img src={`/icon/${isMute ? "mute" : "sound"}.svg`} alt="" className="w-[3.5vw] h-[3.5vw] max-w-[3rem] max-h-[3rem]" />
+          <img src={`/icon/${isMute ? "mute" : "sound"}.svg`} alt="" className="w-[3.5vw] h-[3.5vw] max-w-[3rem]  max-h-[3rem]" />
         </button>
       </div>
     </motion.div>

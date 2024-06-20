@@ -6,7 +6,8 @@ import Panel3 from "../screens/section3/Panel3"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 
 import gsap from "gsap/dist/gsap"
-import HeaderParallax from "../components/HeaderParallax"
+import dynamic from "next/dynamic"
+const HeaderParallax = dynamic(() => import("../components/HeaderParallax"))
 import { useScreenHeightContext } from "../providers/ScreenHeightProvider"
 
 const Section3 = () => {

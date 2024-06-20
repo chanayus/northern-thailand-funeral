@@ -8,7 +8,8 @@ import gsap from "gsap/dist/gsap"
 import { useAudio } from "../hooks/useAudio"
 import { useRouter } from "next/router"
 import { useTimelineContext } from "../providers/TimelineProvider"
-import HeaderParallax from "../components/HeaderParallax"
+import dynamic from "next/dynamic"
+const HeaderParallax = dynamic(() => import("../components/HeaderParallax"))
 
 const Section2 = () => {
   const [playing, play, stop, isMute, mute] = useAudio("/sound/section2/candle.mp3", false, 0.075)

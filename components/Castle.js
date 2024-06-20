@@ -11,7 +11,7 @@ const Castle = ({ setScrollEnd, scrollEnd, showCastle }) => {
   const { screenHeight } = useScreenHeightContext()
 
   const setting = {
-    "/section2": { minHeight: 0, ratio: 2 },
+    "/section2": { minHeight: 0, ratio: 1.75 },
     "/section3": { minHeight: 33.33, ratio: 1 },
     "/section4": { minHeight: 66.66, ratio: 1 },
   }
