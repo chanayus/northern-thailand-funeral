@@ -2,9 +2,12 @@ import { useEffect, useRef } from "react"
 
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
+import { useTimelineContext } from "../../../providers/TimelineProvider"
 
-const Panel5 = ({ setTimelinePoint, scrollTween }) => {
+const Panel5 = ({ scrollTween }) => {
   gsap.registerPlugin(ScrollTrigger)
+
+  const { setTimelinePoint } = useTimelineContext()
   const itemRef = useRef(null)
 
   useEffect(() => {
@@ -24,7 +27,7 @@ const Panel5 = ({ setTimelinePoint, scrollTween }) => {
   }, [itemRef.current])
 
   return (
-    <div className="w-screen h-screen relative" ref={itemRef}>
+    <div className="relative w-screen h-screen" ref={itemRef}>
       <iframe
         width="100%"
         height="100%"

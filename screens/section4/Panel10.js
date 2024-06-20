@@ -6,7 +6,7 @@ import { IsEndContext } from "../../pages/_app"
 import styled from "styled-components"
 import { useRouter } from "next/router"
 
-const Panel10 = ({ setTimelinePoint }) => {
+const Panel10 = () => {
   const router = useRouter()
   const [showBg, setShowBg] = useState(false)
   const { setIsEnd, showCastle } = useContext(IsEndContext)

@@ -5,8 +5,10 @@ import { Howl } from "howler"
 import PulseButton from "../../components/PulseButton"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
+import { useTimelineContext } from "../../providers/TimelineProvider"
 
-const Panel7 = ({ setTimelinePoint }) => {
+const Panel7 = () => {
+  const { setTimelinePoint } = useTimelineContext()
   const textRef = useRef()
   const wrapRef = useRef()
   const [sound, setSound] = useState([])
@@ -60,7 +62,7 @@ const Panel7 = ({ setTimelinePoint }) => {
 
   const textStyle = "text-[clamp(9px,2.9vmin,1.75rem)] leading-tight whitespace-nowrap"
   return (
-    <div className="w-full min-h-screen h-full relative" ref={wrapRef}>
+    <div className="relative w-full h-full min-h-screen" ref={wrapRef}>
       <div className="flex  absolute top-[15%] left-[30%] ">
         <h2 className="text-[8.5vmin] font-bold mb-0 z-10 whitespace-nowrap header-font leading-[1.15]">พิธีทักสัปเหร่อ</h2>
         <AnimatePresence exitBeforeEnter>
@@ -177,7 +179,7 @@ const Panel7 = ({ setTimelinePoint }) => {
         autoPlay
         loop
         disablePictureInPicture
-        className="w-full h-full object-cover object-top absolute"
+        className="absolute object-cover object-top w-full h-full"
       />
     </div>
   )

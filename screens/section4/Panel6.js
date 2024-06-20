@@ -6,8 +6,9 @@ import PulseButton from "../../components/PulseButton"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
 import { useRouter } from "next/router"
+import { useTimelineContext } from "../../providers/TimelineProvider"
 
-const Panel6 = ({ setTimelinePoint }) => {
+const Panel6 = () => {
   const router = useRouter()
   const wrapRef = useRef()
   const [sound, setSound] = useState(new Howl({ src: "/sound/section4/burn1.mp3", volume: 0.2, loop: false, mute: false }))
@@ -55,7 +56,7 @@ const Panel6 = ({ setTimelinePoint }) => {
   }
 
   return (
-    <div className="w-full h-screen relative" ref={wrapRef}>
+    <div className="relative w-full h-screen" ref={wrapRef}>
       <video
         src="/video/burn.mp4"
         width="100%"
@@ -76,7 +77,7 @@ const Panel6 = ({ setTimelinePoint }) => {
           </div>
         )}
       </AnimatePresence>
-      <img src="/images/section4/4.6/bg.webp" alt="4.6-bg" className="w-full h-full bottom-0 object-cover  object-bottom" />
+      <img src="/images/section4/4.6/bg.webp" alt="4.6-bg" className="bottom-0 object-cover object-bottom w-full h-full" />
     </div>
   )
 }

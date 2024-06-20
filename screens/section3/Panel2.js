@@ -5,8 +5,10 @@ import PulseButton from "../../components/PulseButton"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
 import { useAudio } from "../../hooks/useAudio"
+import { useTimelineContext } from "../../providers/TimelineProvider"
 
-const Panel2 = ({ setTimelinePoint, panelStep }) => {
+const Panel2 = ({ panelStep }) => {
+  const { setTimelinePoint } = useTimelineContext()
   const [playing, play] = useAudio("/sound/section3/trigger.mp3", false)
 
   gsap.registerPlugin(ScrollTrigger)
@@ -35,8 +37,8 @@ const Panel2 = ({ setTimelinePoint, panelStep }) => {
   return (
     <div className="w-full h-full" ref={itemRef}>
       <div ref={itemRef}>
-        <img src="/images/section3/horizon-1/2.webp" alt="" className="object-contain object-bottom h-full w-full absolute bottom-0" />
-        <img src="/images/section3/horizon-1/2-layer2.webp" alt="" className="object-contain object-bottom h-full w-full absolute z-10 bottom-0" />
+        <img src="/images/section3/horizon-1/2.webp" alt="" className="absolute bottom-0 object-contain object-bottom w-full h-full" />
+        <img src="/images/section3/horizon-1/2-layer2.webp" alt="" className="absolute bottom-0 z-10 object-contain object-bottom w-full h-full" />
         {state.light && (
           <motion.img
             initial={{ opacity: 0 }}
@@ -44,7 +46,7 @@ const Panel2 = ({ setTimelinePoint, panelStep }) => {
             transition={{ opacity: { duration: 4, repeat: Infinity } }}
             src="/images/section3/horizon-1/light.webp"
             alt="light-effect"
-            className="object-contain object-bottom h-full w-full absolute bottom-0 duration-500"
+            className="absolute bottom-0 object-contain object-bottom w-full h-full duration-500"
           />
         )}
         {state.smoke && (
@@ -54,7 +56,7 @@ const Panel2 = ({ setTimelinePoint, panelStep }) => {
             transition={{ duration: 1 }}
             src="/images/section3/horizon-1/smoke.gif"
             alt="smoke-effect"
-            className="object-contain object-bottom h-full w-full absolute bottom-0"
+            className="absolute bottom-0 object-contain object-bottom w-full h-full"
           />
         )}
       </div>

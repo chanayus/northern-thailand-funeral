@@ -3,9 +3,11 @@ import { useEffect, useRef } from "react"
 
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
+import { useTimelineContext } from "../../../providers/TimelineProvider"
 
-const Panel4 = ({ setTimelinePoint, scrollTween }) => {
+const Panel4 = ({ scrollTween }) => {
   const itemRef = useRef(null)
+  const { setTimelinePoint } = useTimelineContext()
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -67,7 +69,7 @@ const Panel4 = ({ setTimelinePoint, scrollTween }) => {
       <div className="absolute w-[100%] max-w-[350vh] max-h-[100vh] h-[55vw] translate-y-[-50%] top-1/2 z-10">
         <Button className={`${dotClass} left-[216vh] bottom-[18%]`}></Button>
         <div className="absolute left-[clamp(75vw,130vw,233vh)] pr-[1vw] xl:top-[47.6%] top-[45.65%] ">
-          <div className="fai-wrapper duration-1000">
+          <div className="duration-1000 fai-wrapper">
             <h1 className="relative xl:text-5xl lg:text-4xl text-3xl header-font leading-none border-b-[1px] w-fit">
               ฝ้ายจูงศพ
               <div className="absolute bottom-0 left-0 max-w-[calc(31.5vh-clamp(0.1vw,0.5vmin,8.25vw))] w-[17vw] h-[1px] bg-white origin-bottom-left rotate-[120deg]"></div>
@@ -81,28 +83,28 @@ const Panel4 = ({ setTimelinePoint, scrollTween }) => {
 
         <div className={`absolute left-[clamp(25vw,30vw,53vh)] top-[6%] z-10`}>
           <Button className={`${dotClass} right-[-25%]`}></Button>
-          <div className="text-wrapper duration-1000">
+          <div className="duration-1000 text-wrapper">
             <p className="text-[2.5vmin] pr-[clamp(4vw,2%,13vh)] border-b-[1px]">ส่วนยอด</p>
             <div className="absolute bottom-[-1px] left-full w-[min(3.5vmin,4vmin)] h-[1px] bg-white origin-bottom-left rotate-[-40deg]"></div>
           </div>
         </div>
         <div className="absolute left-[min(11%,38vh)] top-[23%] z-10">
           <Button className={`${dotClass} right-[-25%]`}></Button>
-          <div className="text-wrapper duration-1000">
+          <div className="duration-1000 text-wrapper">
             <p className="text-[2.5vmin] pr-[clamp(4vw,2%,13vh)] border-b-[1px]">ส่วนหลังคา</p>
             <div className="absolute bottom-[-1px] left-full w-[min(3.5vmin,4vmin)] h-[1px] bg-white origin-bottom-left rotate-[-40deg]"></div>
           </div>
         </div>
         <div className="absolute left-[min(11%,37vh)] top-[38%] z-10">
           <Button className={`${dotClass} right-[-31%]`}></Button>
-          <div className="text-wrapper duration-1000">
+          <div className="duration-1000 text-wrapper">
             <p className="text-[2.5vmin] pr-[clamp(3vw,1%,12vh)] border-b-[1px]">ส่วนตัวปราสาท</p>
             <div className="absolute bottom-[-1px] left-full w-[6vmin] h-[1px] bg-white origin-bottom-left rotate-[-40deg]"></div>
           </div>
         </div>
         <div className="absolute left-[min(13%,45vh)] top-[53%] z-10">
           <Button className={`${dotClass} right-[-40%] bottom-[-105%]`}></Button>
-          <div className="text-wrapper duration-1000">
+          <div className="duration-1000 text-wrapper">
             <p className="text-[2.5vmin] pr-[clamp(3vw,1%,12vh)] border-b-[1px]">ส่วนฐาน</p>
             <div className="absolute bottom-[-1px] left-full w-[6vmin] h-[1px] bg-white origin-bottom-left rotate-[40deg]"></div>
           </div>
@@ -110,20 +112,20 @@ const Panel4 = ({ setTimelinePoint, scrollTween }) => {
 
         <div className="absolute right-[2%] top-[46%] z-10">
           <Button className={`${dotClass} left-[-40%] bottom-[-105%]`}></Button>
-          <div className="text-wrapper duration-1000">
+          <div className="duration-1000 text-wrapper">
             <p className="text-[2.5vmin] text-left pl-[clamp(3vw,1%,12vh)] border-b-[1px]">ตุง 3 หาง</p>
             <div className="absolute bottom-[-1px] left-0 w-[6vmin] h-[1px] bg-white origin-bottom-left rotate-[130deg]"></div>
           </div>
         </div>
         <div className="absolute right-[3%] top-[64%] z-10 ">
           <Button className={`${dotClass} left-[-35%] bottom-[-200%]`}></Button>
-          <div className="text-wrapper duration-1000">
+          <div className="duration-1000 text-wrapper">
             <p className="text-[2.5vmin] pl-[3.5vw] text-left border-b-[1px]">ย่ามข้าว 100 ห่อ</p>
             <div className="absolute bottom-[-1px] left-0 w-[8vmin] h-[1px] bg-white origin-bottom-left rotate-[130deg]"></div>
           </div>
         </div>
       </div>
-      <img src="/images/section4/horizon/4.4/procession.webp" alt="" className="w-full h-full absolute top-0 left-0 object-contain object-left" />
+      <img src="/images/section4/horizon/4.4/procession.webp" alt="" className="absolute top-0 left-0 object-contain object-left w-full h-full" />
     </div>
   )
 }

@@ -5,8 +5,10 @@ import PulseButton from "../../../components/PulseButton"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
 import { useAudio } from "../../../hooks/useAudio"
+import { useTimelineContext } from "../../../providers/TimelineProvider"
 
-const Panel1 = ({ setTimelinePoint }) => {
+const Panel1 = () => {
+  const { setTimelinePoint } = useTimelineContext()
   const [playing, play] = useAudio("/sound/section3/trigger.mp3", false)
   const [dropInArea, setDropInArea] = useState(false)
   const itemRef = useRef(null)
@@ -47,7 +49,7 @@ const Panel1 = ({ setTimelinePoint }) => {
   }
 
   return (
-    <div className="w-screen h-screen relative" ref={itemRef}>
+    <div className="relative w-screen h-screen" ref={itemRef}>
       <div className="absolute z-10 top-[10%] left-[58%] translate-x-[-50%] max-w-[40vw] leading-tight" ref={textRef}>
         <h2 className="text-[10vmin] mb-0 header-font font-bold text-black">ข้าว 100 ห่อ</h2>
         <p className="text-[2.6vmin] leading-tight text-black">
@@ -108,7 +110,7 @@ const Panel1 = ({ setTimelinePoint }) => {
           transition={{ opacity: { duration: 4, repeat: Infinity } }}
           src="/images/section4/horizon/4.1/light.webp"
           alt="light-effect"
-          className="object-contain object-bottom h-full w-full absolute bottom-0 duration-500"
+          className="absolute bottom-0 object-contain object-bottom w-full h-full duration-500"
         />
       )}
       {state.smoke && (
@@ -118,7 +120,7 @@ const Panel1 = ({ setTimelinePoint }) => {
           transition={{ duration: 1 }}
           src="/images/section4/horizon/4.1/smoke.gif"
           alt="smoke-effect"
-          className="object-contain object-bottom h-full w-full absolute bottom-0"
+          className="absolute bottom-0 object-contain object-bottom w-full h-full"
         />
       )}
       <AnimatePresence exitBeforeEnter>
@@ -134,8 +136,8 @@ const Panel1 = ({ setTimelinePoint }) => {
           />
         )}
       </AnimatePresence>
-      <img src="/images/section4/horizon/4.1/candle.webp" alt="" className="absolute top-0 w-full h-full object-contain" />
-      <img src="/images/section4/horizon/4.1/table.webp" alt="" className="w-full h-full object-contain z-10" />
+      <img src="/images/section4/horizon/4.1/candle.webp" alt="" className="absolute top-0 object-contain w-full h-full" />
+      <img src="/images/section4/horizon/4.1/table.webp" alt="" className="z-10 object-contain w-full h-full" />
     </div>
   )
 }

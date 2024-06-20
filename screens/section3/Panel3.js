@@ -8,8 +8,10 @@ import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
 import { useAudio } from "../../hooks/useAudio"
 import { useRouter } from "next/router"
+import { useTimelineContext } from "../../providers/TimelineProvider"
 
-const Panel3 = ({ setTimelinePoint }) => {
+const Panel3 = () => {
+  const { setTimelinePoint } = useTimelineContext()
   const [playing, play] = useAudio("/sound/section3/water.mp3", false)
   const [brokeSound] = useState(new Howl({ src: "/sound/section3/broke.mp3", volume: 0.2, loop: false, mute: false }))
   gsap.registerPlugin(ScrollTrigger)
@@ -73,7 +75,7 @@ const Panel3 = ({ setTimelinePoint }) => {
 
   const dotClass = "z-40 relative rounded-full cursor-pointer drop-shadow-[0_0_5px_rgba(255,255,255,1)] duration-1000"
   return (
-    <div className="w-full h-full relative overflow-hidden" ref={itemRef.current}>
+    <div className="relative w-full h-full overflow-hidden" ref={itemRef.current}>
       <div className="absolute duration-1000 top-[42%] left-[20%]">
         <div className={`${dotClass}`} ref={dot1}>
           <PulseButton title="Click" handle={() => countHandle(dot1.current, water1.current)}></PulseButton>
@@ -131,7 +133,7 @@ const Panel3 = ({ setTimelinePoint }) => {
               src="/images/section3/3.3/pot-broke.webp"
               alt=""
               key={"pot-broke"}
-              className="absolute w-full h-full z-30"
+              className="absolute z-30 w-full h-full"
             />
           )
         )}
@@ -145,7 +147,7 @@ const Panel3 = ({ setTimelinePoint }) => {
         )}
       </AnimatePresence>
 
-      <img src="/images/section3/3.3/border.webp" alt="" className="absolute w-full h-full z-20" />
+      <img src="/images/section3/3.3/border.webp" alt="" className="absolute z-20 w-full h-full" />
       <img src="/images/section3/3.3/bg.webp" alt="" className="absolute w-full h-full" />
       <img
         src="/images/section3/3.3/wall.webp"

@@ -1,4 +1,4 @@
-import { useContext, useRef, useState } from "react"
+import { useRef, useState } from "react"
 
 import Panel1 from "../screens/section4/horizontal/Panel1"
 import Panel10 from "../screens/section4/Panel10"
@@ -10,17 +10,18 @@ import Panel6 from "../screens/section4/Panel6"
 import Panel7 from "../screens/section4/Panel7"
 import Panel8 from "../screens/section4/Panel8"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
-import { TimelineContext } from "./_app"
+
 import dynamic from "next/dynamic"
 import gsap from "gsap/dist/gsap"
 import useIsomorphicEffect from "../hooks/useIsomorphic"
+import { useTimelineContext } from "../providers/TimelineProvider"
 
 const HeaderParallax = dynamic(() => import("../components/HeaderParallax"))
 
 const Section4 = () => {
   const [scrollTween, setScrollTween] = useState()
 
-  const { setTimelinePoint } = useContext(TimelineContext)
+  const { setTimelinePoint } = useTimelineContext()
   const panel9Ref = useRef(null)
 
   // Ref for Panel 9
@@ -40,7 +41,7 @@ const Section4 = () => {
         pin: true,
         scrub: 1,
         anticipatePin: 1,
-        end: () => `+=${sections[0].offsetWidth+200}`,
+        end: () => `+=${sections[0].offsetWidth + 200}`,
         invalidateOnRefresh: true,
       },
     })
@@ -78,7 +79,7 @@ const Section4 = () => {
         <HeaderParallax path={"/images/section4/header/สลาย_"} totalImage={11} section="4" parallaxExclude={[11]} />
       </div>
 
-      <div className="scroll-container max-w-screen min-h-screen flex hide-scrollbar overscroll-none" id="#pin-section4">
+      <div className="flex min-h-screen scroll-container max-w-screen hide-scrollbar overscroll-none" id="#pin-section4">
         <div className={`${panelStyle} min-w-[500vw] w-screen bg-[url('/images/section4/horizon/bg.webp')] bg-left bg-[length:500vw_100%]`}>
           <div className="basis-[100vw] h-full ">
             <Panel1 setTimelinePoint={setTimelinePoint} />
@@ -129,7 +130,7 @@ const Section4 = () => {
             ref={canvasRef}
             src="/images/section4/4.9/canvas.webp"
             alt=""
-            className="absolute w-full h-full object-contain object-right top-0 left-0 will-change-transform"
+            className="absolute top-0 left-0 object-contain object-right w-full h-full will-change-transform"
           />
         </div>
       </div>

@@ -1,17 +1,18 @@
 import { AnimatePresence, motion } from "framer-motion"
-import { BgMusicContext, IsEndContext } from "../pages/_app"
-import { useContext, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 import Castle from "./Castle"
 import PageTimeline from "./PageTimeline"
 import PulseButton from "./PulseButton"
 import { useRouter } from "next/router"
+import { useBgMusicContext } from "../providers/BgMusicProvider"
+import { useTimelineContext } from "../providers/TimelineProvider"
 
 const Hud = () => {
   const [visible, setVisible] = useState(false)
   const [scrollEnd, setScrollEnd] = useState(false)
-  const { mute, isMute } = useContext(BgMusicContext)
-  const { setIsEnd, showCastle, setShowCastle } = useContext(IsEndContext)
+  const { mute, isMute } = useBgMusicContext()
+  const { setIsEnd, showCastle, setShowCastle } = useTimelineContext()
   const router = useRouter()
 
   useEffect(() => {
@@ -38,14 +39,12 @@ const Hud = () => {
       <div className={`duration-1000 relative z-40 ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
         <div
           onClick={() => scrollEnd && setShowCastle(true)}
-          className={`${
-            showCastle && scrollEnd ? "opacity-0" : "cursor-pointer"
-          } fixed  right-6 bottom-8 duration-[1500ms] `}
+          className={`${showCastle && scrollEnd ? "opacity-0" : "cursor-pointer"} fixed  right-6 bottom-8 duration-[1500ms] `}
         >
           <AnimatePresence exitBeforeEnter>
             {scrollEnd && (
               <div className="absolute left-[-35%] top-[-35%]">
-                <PulseButton title={"Click"} dark />
+                <PulseButton title={"Clics"} dark />
               </div>
             )}
           </AnimatePresence>

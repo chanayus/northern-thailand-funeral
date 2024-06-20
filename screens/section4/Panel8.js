@@ -6,8 +6,10 @@ import PulseButton from "../../components/PulseButton"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
 import { useRouter } from "next/router"
+import { useTimelineContext } from "../../providers/TimelineProvider"
 
-const Panel8 = ({ setTimelinePoint }) => {
+const Panel8 = () => {
+  const { setTimelinePoint } = useTimelineContext()
   const router = useRouter()
   const [sound, setSound] = useState(new Howl({ src: "/sound/section4/burn2.mp3", volume: 0.2, loop: false, mute: false }))
   const videoRef = useRef()
@@ -52,7 +54,7 @@ const Panel8 = ({ setTimelinePoint }) => {
   }, [isPlay])
 
   return (
-    <div className="w-full h-full min-h-screen relative" ref={wrapRef}>
+    <div className="relative w-full h-full min-h-screen" ref={wrapRef}>
       <img
         src="/images/section4/4.8/4.8.webp"
         alt="4.8-bg"

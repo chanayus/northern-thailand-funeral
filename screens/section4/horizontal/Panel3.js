@@ -4,8 +4,10 @@ import Arrow from "../../../components/Arrow"
 import Image360 from "../../../components/Image360"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
+import { useTimelineContext } from "../../../providers/TimelineProvider"
 
-const Panel3 = ({ setTimelinePoint }) => {
+const Panel3 = () => {
+  const { setTimelinePoint } = useTimelineContext()
   const itemRef = useRef(null)
   const [currentImg, setCurrentImg] = useState(1)
   const [imgInterval, setImgInterval] = useState(null)
@@ -40,7 +42,7 @@ const Panel3 = ({ setTimelinePoint }) => {
   }
 
   return (
-    <div className="w-screen h-screen relative p-4 flex flex-col" ref={itemRef}>
+    <div className="relative flex flex-col w-screen h-screen p-4" ref={itemRef}>
       <div className="w-[100%] h-[85%] mx-auto ">
         <div className="z-10 w-full h-full">
           <Image360 currentImg={currentImg} />

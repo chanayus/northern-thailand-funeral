@@ -5,13 +5,15 @@ import PulseButton from "../../components/PulseButton"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
 import styled from "styled-components"
+import { useTimelineContext } from "../../providers/TimelineProvider"
 
-const Panel1 = ({ setTimelinePoint, panelStep, setPanelStep }) => {
+const Panel1 = ({ panelStep, setPanelStep }) => {
   gsap.registerPlugin(ScrollTrigger)
 
   const [step, setStep] = useState(0)
   const itemRef = useRef(null)
-
+  const { setTimelinePoint } = useTimelineContext()
+  
   const lineStyle = "duration-500 -z-10 translate-x-[-50%] absolute lg:h-[1.5px] h-[1.25px]"
 
   useEffect(() => {
@@ -34,7 +36,7 @@ const Panel1 = ({ setTimelinePoint, panelStep, setPanelStep }) => {
 
   return (
     <div className="w-full h-full " ref={itemRef}>
-      <img src="/images/section3/horizon-1/1.webp" alt="" className="object-contain h-full w-full img-content" />
+      <img src="/images/section3/horizon-1/1.webp" alt="" className="object-contain w-full h-full img-content" />
 
       <Line
         width={step < 1 ? "0%" : "100%"}

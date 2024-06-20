@@ -1,12 +1,11 @@
-import { TimelineContext } from "../pages/_app"
 import TimelinePoint from "./TimelinePoint"
 import { motion } from "framer-motion"
-import { useContext } from "react"
 import { useRouter } from "next/router"
+import { useTimelineContext } from "../providers/TimelineProvider"
 
 const PageTimeline = () => {
   const router = useRouter()
-  const { timelinePoint } = useContext(TimelineContext)
+  const { timelinePoint } = useTimelineContext()
 
   const tlHeaderStyle = "text-center lg:text-xl text-xs absolute top-[45%] left-1/2 translate-x-[-50%] translate-y-[-50%] z-10"
   return (

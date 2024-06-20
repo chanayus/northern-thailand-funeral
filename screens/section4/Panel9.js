@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
 
-const Panel9 = ({ setTimelinePoint, wrapRef }) => {
+const Panel9 = ({  wrapRef }) => {
   gsap.registerPlugin(ScrollTrigger)
   // const wrapRef = useRef(null)
   const plateRef = useRef(null)
@@ -57,7 +57,7 @@ const Panel9 = ({ setTimelinePoint, wrapRef }) => {
           ref={canvasRef}
           src="/images/section4/4.9/canvas.webp"
           alt=""
-          className="absolute w-full h-full object-contain object-right  top-0 left-0"
+          className="absolute top-0 left-0 object-contain object-right w-full h-full"
         />
       </div>
     </>

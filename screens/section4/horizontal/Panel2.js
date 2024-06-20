@@ -5,8 +5,10 @@ import PulseButton from "../../../components/PulseButton"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 import gsap from "gsap/dist/gsap"
 import { useAudio } from "../../../hooks/useAudio"
-
-const Panel2 = ({ setTimelinePoint }) => {
+import { useTimelineContext } from "../../../providers/TimelineProvider"
+useTimelineContext
+const Panel2 = () => {
+  const { setTimelinePoint } = useTimelineContext()
   const [playing, play] = useAudio("/sound/section4/cut.mp3", false)
   gsap.registerPlugin(ScrollTrigger)
   const itemRef = useRef(null)
@@ -40,7 +42,7 @@ const Panel2 = ({ setTimelinePoint }) => {
   }
 
   return (
-    <div className="w-screen h-screen relative" ref={itemRef}>
+    <div className="relative w-screen h-screen" ref={itemRef}>
       <div>
         <AnimatePresence exitBeforeEnter>
           {!cut && (
@@ -64,7 +66,7 @@ const Panel2 = ({ setTimelinePoint }) => {
             <div className={`w-[65%] h-full bg-black rounded duration-1000 origin-left ${cut && "rotate-[10deg] opacity-0"}`}></div>
             <div className={`w-[35%] h-full bg-black rounded duration-1000 origin-right ${cut && "rotate-[-20deg] opacity-0"}`}></div>
           </div>
-          <img src="/images/section4/horizon/4.2/content.webp" alt="" className="w-full h-full object-contain absolute" />
+          <img src="/images/section4/horizon/4.2/content.webp" alt="" className="absolute object-contain w-full h-full" />
         </div>
       </div>
     </div>

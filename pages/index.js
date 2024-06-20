@@ -8,13 +8,14 @@ import ScrollIcon from "../components/ScrollIcon"
 import styled from "styled-components"
 import { useContext } from "react"
 import { useRouter } from "next/router"
+import { useBgMusicContext } from "../providers/BgMusicProvider"
 
 const Home = () => {
   const router = useRouter()
   const [gif, setGif] = useState("")
   const [loading, setLoading] = useState()
   const [showIntro, setShowIntro] = useState(true)
-  const { playing, play, stop } = useContext(BgMusicContext)
+  const { playing, play, stop } = useBgMusicContext()
 
   useEffect(() => {
     window.history.scrollRestoration = "manual"
