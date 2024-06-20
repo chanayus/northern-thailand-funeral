@@ -62,7 +62,9 @@ const Panel2 = ({ panelStep }) => {
       </div>
 
       <div
-        className={`w-[40%] lg:h-[1.5px] h-[1.25px] bg-white absolute top-[60%] left-0 -z-10 duration-500 delay-1000 ${panelStep < 1 && "opacity-0"}`}
+        className={` lg:h-[1.5px] h-[1.25px] bg-white absolute top-[60%] left-0 -z-10 duration-500 delay-[1.35s] ${
+          panelStep < 1 ? "w-0" : " w-[40%]"
+        }`}
       ></div>
 
       <AnimatePresence exitBeforeEnter>

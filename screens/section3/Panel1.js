@@ -13,7 +13,7 @@ const Panel1 = ({ panelStep, setPanelStep }) => {
   const [step, setStep] = useState(0)
   const itemRef = useRef(null)
   const { setTimelinePoint } = useTimelineContext()
-  
+
   const lineStyle = "duration-500 -z-10 translate-x-[-50%] absolute lg:h-[1.5px] h-[1.25px]"
 
   useEffect(() => {
