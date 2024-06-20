@@ -5,15 +5,16 @@ import Panel2 from "../screens/section3/Panel2"
 import Panel3 from "../screens/section3/Panel3"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 
-import dynamic from "next/dynamic"
 import gsap from "gsap/dist/gsap"
-
-const HeaderParallax = dynamic(() => import("../components/HeaderParallax"), { loading: () => <></> })
+import HeaderParallax from "../components/HeaderParallax"
+import { useScreenHeightContext } from "../providers/ScreenHeightProvider"
 
 const Section3 = () => {
-  const [panelStep, setPanelStep] = useState(0)
   gsap.registerPlugin(ScrollTrigger)
 
+  const [panelStep, setPanelStep] = useState(0)
+
+  const { setScreenHeight } = useScreenHeightContext()
   useEffect(() => {
     window.scrollTo(0, 0)
     const sections = gsap.utils.toArray(".panel")
@@ -33,6 +34,8 @@ const Section3 = () => {
         pinType: "fixed",
       },
     })
+
+    setScreenHeight(document.documentElement.scrollHeight)
     return () => {
       anim.scrollTrigger.kill()
     }

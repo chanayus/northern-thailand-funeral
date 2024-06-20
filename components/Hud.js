@@ -39,7 +39,7 @@ const Hud = () => {
       <div className={`duration-1000 relative z-40 ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
         <div
           onClick={() => scrollEnd && setShowCastle(true)}
-          className={`${showCastle && scrollEnd ? "opacity-0" : "cursor-pointer"} fixed  right-6 bottom-8 duration-[1500ms] `}
+          className={`${scrollEnd ? "" : "pointer-events-none"} ${showCastle && scrollEnd ? "opacity-0" : "cursor-pointer"} fixed  right-6 bottom-8 duration-[1500ms] `}
         >
           <AnimatePresence exitBeforeEnter>
             {scrollEnd && (

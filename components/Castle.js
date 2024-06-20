@@ -3,15 +3,17 @@ import { useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import styled from "styled-components"
 import { useRouter } from "next/router"
+import { useScreenHeightContext } from "../providers/ScreenHeightProvider"
 
 const Castle = ({ setScrollEnd, scrollEnd, showCastle }) => {
   const router = useRouter()
   const iconRef = useRef()
-  const excludePath = ["/", "/section5"]
+  const { screenHeight } = useScreenHeightContext()
+
   const setting = {
-    "/section2": { maxHeight: 33.33, minHeight: 0, ratio: 3 },
-    "/section3": { maxHeight: 66.66, minHeight: 33.33, ratio: 15 },
-    "/section4": { maxHeight: 99.99, minHeight: 66.66, ratio: 2.75 },
+    "/section2": { minHeight: 0, ratio: 2 },
+    "/section3": { minHeight: 33.33, ratio: 1 },
+    "/section4": { minHeight: 66.66, ratio: 1 },
   }
 
   const animVariant = {
@@ -31,13 +33,17 @@ const Castle = ({ setScrollEnd, scrollEnd, showCastle }) => {
     },
   }
   useEffect(() => {
-    const scrollHeight = document.documentElement.scrollHeight
+    const scrollHeight = screenHeight || document.documentElement.scrollHeight
+
     const wheelHandle = (e) => {
       const currentScrollPercent = (window.scrollY / scrollHeight) * 100
-      const { ratio } = setting[router.pathname]
-      iconRef.current.style.height = `${currentScrollPercent / ratio + setting[router.pathname].minHeight}%` ?? "0%"
 
-      console.log(currentScrollPercent / ratio + setting[router.pathname].minHeight);
+      const { minHeight, ratio } = setting[router.pathname]
+
+      const height = Math.floor(minHeight + (33 / 100) * (currentScrollPercent / ratio))
+
+      iconRef.current.style.height = `${Math.min(height, 33 + minHeight)}%`
+
       const bottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50
 
       if (router.pathname === "/section4" && bottom) {
@@ -47,20 +53,21 @@ const Castle = ({ setScrollEnd, scrollEnd, showCastle }) => {
         setScrollEnd(false)
       }
     }
+
     window.addEventListener("scroll", wheelHandle)
     return () => {
       window.removeEventListener("scroll", wheelHandle)
       setScrollEnd(false)
     }
-  }, [router])
+  }, [router, screenHeight])
 
-  useEffect(() => {
-    if (!excludePath.includes(router.pathname)) {
-      iconRef.current.style.maxHeight = `${setting[router.pathname].maxHeight}%`
-      iconRef.current.style.minHeight = `${setting[router.pathname].minHeight}%`
-      iconRef.current.style.height = `${setting[router.pathname].minHeight}%`
-    }
-  }, [router])
+  // useEffect(() => {
+  //   if (!excludePath.includes(router.pathname)) {
+  //     iconRef.current.style.maxHeight = `${setting[router.pathname].maxHeight}%`
+  //     iconRef.current.style.minHeight = `${setting[router.pathname].minHeight}%`
+  //     iconRef.current.style.height = `${setting[router.pathname].minHeight}%`
+  //   }
+  // }, [router])
 
   return (
     <div className={`lg:w-[100px] lg:h-[100px] w-[65px] h-[65px] relative drop-shadow-xl`}>

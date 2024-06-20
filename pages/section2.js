@@ -4,13 +4,11 @@ import { Howl } from "howler"
 import PulseButton from "../components/PulseButton"
 import ScrollIcon from "../components/ScrollIcon"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
-import dynamic from "next/dynamic"
 import gsap from "gsap/dist/gsap"
 import { useAudio } from "../hooks/useAudio"
 import { useRouter } from "next/router"
 import { useTimelineContext } from "../providers/TimelineProvider"
-
-const HeaderParallax = dynamic(() => import("../components/HeaderParallax"))
+import HeaderParallax from "../components/HeaderParallax"
 
 const Section2 = () => {
   const [playing, play, stop, isMute, mute] = useAudio("/sound/section2/candle.mp3", false, 0.075)

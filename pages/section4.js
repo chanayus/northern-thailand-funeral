@@ -11,17 +11,17 @@ import Panel7 from "../screens/section4/Panel7"
 import Panel8 from "../screens/section4/Panel8"
 import ScrollTrigger from "gsap/dist/ScrollTrigger"
 
-import dynamic from "next/dynamic"
 import gsap from "gsap/dist/gsap"
 import useIsomorphicEffect from "../hooks/useIsomorphic"
 import { useTimelineContext } from "../providers/TimelineProvider"
-
-const HeaderParallax = dynamic(() => import("../components/HeaderParallax"))
+import HeaderParallax from "../components/HeaderParallax"
+import { useScreenHeightContext } from "../providers/ScreenHeightProvider"
 
 const Section4 = () => {
   const [scrollTween, setScrollTween] = useState()
 
   const { setTimelinePoint } = useTimelineContext()
+  const { setScreenHeight } = useScreenHeightContext()
   const panel9Ref = useRef(null)
 
   // Ref for Panel 9
@@ -66,6 +66,7 @@ const Section4 = () => {
     tl.fromTo(textRef.current, { opacity: 0 }, { opacity: 1, duration: 5 })
 
     setScrollTween(horizonScroll)
+    setScreenHeight(document.documentElement.scrollHeight)
     return () => {
       ScrollTrigger.getAll().forEach((t) => t.kill())
     }
@@ -134,7 +135,7 @@ const Section4 = () => {
           />
         </div>
       </div>
-      <Panel10  />
+      <Panel10 />
     </>
   )
 }
