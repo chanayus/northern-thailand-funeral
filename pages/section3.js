@@ -30,7 +30,7 @@ const Section3 = () => {
         pin: "#pin-section3",
         scrub: 0.5,
         invalidateOnRefresh: true,
-        end: "+=1000%",
+        end: "+=650%",
         anticipatePin: 1,
         pinType: "fixed",
       },

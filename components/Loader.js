@@ -11,7 +11,7 @@ const Loader = () => {
       opacity: [0.8, 1, 0.8],
       filter: [
         "drop-shadow(0px 0px 0px rgba(255,255,255,0.75))",
-        "drop-shadow(0px 0px 15px rgba(255,255,255,0.75))",
+        "drop-shadow(0px 0px 20px rgba(255,255,255,1))",
         "drop-shadow(0px 0px 0px rgba(255,255,255,0.75))",
       ],
       fill: "rgba(255,255,255,0.9)",

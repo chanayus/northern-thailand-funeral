@@ -29,7 +29,7 @@ const anim = keyframes`
   
   }
   50% {
-    opacity: 0.75;  
+    opacity: 1;  
   }
   75%{
     opacity: 0.5;
@@ -48,6 +48,7 @@ const Dot = styled.div`
   left: ${(props) => props.startX};
   top: -${(props) => props.startY};
   border-radius: 50%;
+  filter: blur(1px);
   animation: ${anim} ${(props) => props.delay}s linear infinite;
 `
 
