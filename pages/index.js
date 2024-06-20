@@ -20,7 +20,7 @@ const Home = () => {
     window.history.scrollRestoration = "manual"
     document.documentElement.style.overflow = "hidden"
     playing && stop()
-    setLoading(true)
+    setLoading(false)
     return () => {
       setLoading(null)
     }
@@ -49,7 +49,7 @@ const Home = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5 }}
-              className="fixed w-screen bg-black h-screen flex top-0 justify-center items-center z-[70]"
+              className="fixed w-full bg-black h-full flex top-0 justify-center items-center z-[49]"
               key={"loader"}
             >
               <Loader />
@@ -71,17 +71,17 @@ const Home = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1 }}
-              className="w-screen h-screen relative bg-[url('/images/index/bg.webp')] bg-no-repeat bg-cover"
+              className="w-full flex flex-col justify-center space-y-8 overflow-hidden h-screen relative bg-[url('/images/index/bg.webp')] bg-no-repeat bg-cover"
             >
               <motion.img
                 initial={{ y: 0 }}
                 animate={{ y: 10 }}
-                transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
+                transition={{ duration: 6, repeat: Infinity, repeatType: "reverse" }}
                 src="/images/index/castle.webp"
                 alt=""
-                className="lg:min-w-[960px] lg:w-[85%] w-[70%] mx-auto"
+                className="object-contain mx-auto w-[32.5%] min-w-[25rem] aspect-square"
               />
-              <div className="absolute lg:top-[75%] top-[70%] left-1/2 translate-x-[-50%] flex flex-col items-center">
+              <div className="flex flex-col items-center">
                 <h1 className="text-black text-xl cinzel-font mb-[15px] whitespace-nowrap">Best Experienced with sound</h1>
                 <PulseButton handle={() => handleIntro()} title="Enter" dark>
                   Enter
@@ -100,17 +100,17 @@ const Home = () => {
                 loop
                 playsInline={true}
                 disablePictureInPicture
-                className="object-bottom w-full h-full object-cover absolute"
+                className="absolute object-cover object-bottom w-full h-full"
                 onLoadedData={() => onLoadVideo()}
               />
-              <div className="relative h-screen w-full flex justify-center items-center">
+              <div className="relative flex items-center justify-center w-full h-screen">
                 <motion.div
                   initial={{ y: 0 }}
                   animate={{ y: 15 }}
                   transition={{ duration: 1.5, repeat: Infinity, repeatType: "reverse" }}
                   className="w-full absolute bottom-[5%] text-center flex justify-center flex-col items-center"
                 >
-                  <h2 className="lg:text-2xl text-base text-black font-bold mb-1 cinzel-font">SCROLL</h2>
+                  <h2 className="mb-1 text-base font-bold text-black lg:text-2xl cinzel-font">SCROLL</h2>
                   <ScrollIcon />
                 </motion.div>
 

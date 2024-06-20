@@ -37,7 +37,7 @@ const Castle = ({ setScrollEnd, scrollEnd, showCastle }) => {
       const { ratio } = setting[router.pathname]
       iconRef.current.style.height = `${currentScrollPercent / ratio + setting[router.pathname].minHeight}%` ?? "0%"
 
-      const bottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight
+      const bottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50
 
       if (router.pathname === "/section4" && bottom) {
         setScrollEnd(true)
@@ -75,6 +75,6 @@ const Castle = ({ setScrollEnd, scrollEnd, showCastle }) => {
 }
 
 const Div = styled(motion.div)`
-  -webkit-transition: -webkit-filter 1s linear;
+  -webkit-transition: -webkit-filter 1s linear, height 0.1s linear;
 `
 export default Castle

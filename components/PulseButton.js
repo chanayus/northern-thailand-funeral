@@ -2,7 +2,7 @@ import { motion } from "framer-motion"
 
 const PulseButton = ({ title, handle = () => {}, dark = false, icon="" }) => {
   return (
-    <motion.div onClick={() => handle()} exit={{ opacity: 0 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.75 }} className={`relative ${title === "Cut" ? "cursor-[url(/cursor/scissors.png),_pointer] active:cursor-[url(/cursor/cut.png),_pointer]" : "cursor-pointer"}`}>
+    <motion.button onClick={() => handle()} exit={{ opacity: 0 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.75 }} className={`relative ${title === "Cut" ? "cursor-[url(/cursor/scissors.png),_pointer] active:cursor-[url(/cursor/cut.png),_pointer]" : "cursor-pointer"}`}>
       <motion.div
         animate={{ scale: [1, 1.2, 1] }}
         transition={{ scale: { repeat: Infinity, repeatType: "reverse", duration: 3 } }}
@@ -14,7 +14,7 @@ const PulseButton = ({ title, handle = () => {}, dark = false, icon="" }) => {
         icon !== "" ? <img src="/icon/ear.svg" alt="" className="absolute w-[85%] top-[50%] left-1/2 translate-x-[-50%] translate-y-[-50%]" /> :  <h2 className={`text-[clamp(12px,2.7vmin,1.1rem)] cinzel-font absolute top-[50%] left-1/2 translate-x-[-50%] translate-y-[-50%] ${dark ? "text-black" : ""}`}>{title}</h2>
       }
     
-    </motion.div>
+    </motion.button>
   )
 }
 

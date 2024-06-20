@@ -11,7 +11,15 @@ const MobileDetect = () => {
     window.addEventListener(
       "orientationchange",
       (e) => {
-        isMobile && !window.matchMedia("(orientation: portrait)").matches ? setVisible(true) : setVisible(false)
+        isMobile || !window.matchMedia("(orientation: portrait)").matches ? setVisible(true) : setVisible(false)
+      },
+      false
+    )
+
+    window.addEventListener(
+      "resize",
+      (e) => {
+        window.innerHeight > window.innerWidth ? setVisible(true) : setVisible(false)
       },
       false
     )
