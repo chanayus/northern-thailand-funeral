@@ -34,7 +34,7 @@ const Panel7 = () => {
   }, [])
 
   useEffect(() => {
-    console.log(converStep)
+   
     const arr = []
     Array(7)
       .fill(null)

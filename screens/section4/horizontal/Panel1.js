@@ -41,10 +41,8 @@ const Panel1 = () => {
     const inAreaX = info.offset.x >= 30 && info.offset.x <= 350
     const inAreaY = info.offset.y <= -5 && info.offset.y >= -160
 
-    console.log(info.offset.x, info.offset.y)
     if (inAreaX && inAreaY) {
       setDropInArea(true)
-      console.log("in Area ")
     }
   }
 
