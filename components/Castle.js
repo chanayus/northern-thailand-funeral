@@ -11,7 +11,7 @@ const Castle = ({ setScrollEnd, scrollEnd, showCastle }) => {
   const setting = {
     "/section2": { maxHeight: 33.33, minHeight: 0, ratio: 3 },
     "/section3": { maxHeight: 66.66, minHeight: 33.33, ratio: 15 },
-    "/section4": { maxHeight: 99.99, minHeight: 66.66, ratio: 9.5 },
+    "/section4": { maxHeight: 99.99, minHeight: 66.66, ratio: 2.75 },
   }
 
   const animVariant = {
@@ -37,6 +37,7 @@ const Castle = ({ setScrollEnd, scrollEnd, showCastle }) => {
       const { ratio } = setting[router.pathname]
       iconRef.current.style.height = `${currentScrollPercent / ratio + setting[router.pathname].minHeight}%` ?? "0%"
 
+      console.log(currentScrollPercent / ratio + setting[router.pathname].minHeight);
       const bottom = Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50
 
       if (router.pathname === "/section4" && bottom) {

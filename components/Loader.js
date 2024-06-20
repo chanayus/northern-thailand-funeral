@@ -40,8 +40,8 @@ const Loader = () => {
       strokeLinecap="round"
       strokeLinejoin="round"
       xmlSpace="preserve"
-      width={165}
-      height={165}
+      width={"100%"}
+      height={"100%"}
     >
       <g id="Layer_2_00000153673994730516926230000012629790026934911399_">
         <motion.path

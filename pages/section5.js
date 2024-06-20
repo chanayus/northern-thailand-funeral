@@ -3,14 +3,13 @@ import { FacebookIcon, LineIcon, TwitterIcon } from "react-share"
 import { FacebookShareButton, LineShareButton, TwitterShareButton } from "react-share"
 import { useEffect, useState } from "react"
 
-import { BgMusicContext } from "./_app"
 import Link from "next/link"
 import Slider from "react-slick/lib/slider"
 import styled from "styled-components"
-import { useContext } from "react"
+import { useBgMusicContext } from "../providers/BgMusicProvider"
 
 const Section5 = () => {
-  const { mute, isMute } = useContext(BgMusicContext)
+  const { mute, isMute } = useBgMusicContext()
   const zodiac = [
     {
       title: "ปีชวด",
@@ -103,13 +102,13 @@ const Section5 = () => {
   return (
     <>
       <div className="w-full h-full min-h-screen relative bg-[url('/images/section5/bg.webp')] bg-[5%_top] bg-no-repeat bg-cover flex flex-col">
-        <div className="flex justify-between lg:p-5 md:p-4 pt-4 px-2 pb-0">
+        <div className="flex justify-between px-2 pt-4 pb-0 lg:p-5 md:p-4">
           <Link href="/">
             <a>
               <img src="/images/section5/logo.svg" alt="" width={100} height={100} className="mx-auto mb-1 w-[50%] max-w-[100px]" />
               <div className="flex items-center">
                 <img src="/icon/back.svg" alt="" className="rotate-90" />
-                <h2 className="header-font lg:text-4xl text-2xl whitespace-nowrap">กลับสู่หน้าแรก</h2>
+                <h2 className="text-2xl header-font lg:text-4xl whitespace-nowrap">กลับสู่หน้าแรก</h2>
               </div>
             </a>
           </Link>
@@ -118,11 +117,11 @@ const Section5 = () => {
             <img src={`/icon/${isMute ? "mute" : "sound"}.svg`} alt="" className="w-[4vw] h-[4vw] max-w-12 max-h-12 min-w-[35px] min-h-[35px]" />
           </button>
         </div>
-        <div className="w-full flex-1 flex flex-col justify-center mb-4">
+        <div className="flex flex-col justify-center flex-1 w-full mb-4">
           <div className="relative">
             <div>
-              <h1 className="header-font lg:text-6xl text-4xl text-white text-center mb-1">ของที่ระลึกงานศพ</h1>
-              <h4 className="header-font lg:text-4xl text-2xl text-white text-center mb-3">ตุงตั๋วเปิ้ง</h4>
+              <h1 className="mb-1 text-4xl text-center text-white header-font lg:text-6xl">ของที่ระลึกงานศพ</h1>
+              <h4 className="mb-3 text-2xl text-center text-white header-font lg:text-4xl">ตุงตั๋วเปิ้ง</h4>
             </div>
             <a href={`/download/${download}.png`} download className="absolute right-[4%] top-[35%]">
               <img src="/icon/download.svg" alt="" className="w-[45px] h-[45px]" />
@@ -134,10 +133,10 @@ const Section5 = () => {
                 className={`xl:h-[45.75vh] h-[40vh] md:min-h-[320px] min-h-[300px] ${index === imageIndex ? "activeSlide" : "slide"}`}
                 key={index}
               >
-                <div className="flex flex-col justify-center items-center h-full ">
-                  <div className="h-full w-full">
+                <div className="flex flex-col items-center justify-center h-full ">
+                  <div className="w-full h-full">
                     <div className="img-slide relative duration-200 mx-auto 2xl:w-[80%] lg:w-[90%] w-full flex0 overflow-hidden justify-center items-center h-[88%] ">
-                      <img src={`/images/section5/zodiac/${index + 1}.webp`} className="w-full h-full  object-contain absolute" alt="" />
+                      <img src={`/images/section5/zodiac/${index + 1}.webp`} className="absolute object-contain w-full h-full" alt="" />
                     </div>
                     <h3 className="lg:text-[40px] text-3xl mt-3 header-font text-white text-center">{value.title}</h3>
                   </div>
@@ -145,7 +144,7 @@ const Section5 = () => {
               </Slide>
             ))}
           </Slider>
-          <div className="w-full flex justify-center md:mt-5 mb-3 relative">
+          <div className="relative flex justify-center w-full mb-3 md:mt-5">
             <AnimatePresence exitBeforeEnter>
               {!showPopup ? (
                 <Button
@@ -185,19 +184,19 @@ const Section5 = () => {
           <div className="pr-[2.8vw] text-right xl:text-[1.25rem] text-base leading-none font-bold text-zinc-400">
             ตุงตั๋วเปิ้ง หรือ ตุง 12 นักษัตร เชื่อว่าจะนำความสิริมงคลมาให้ <br /> สามารถนำไปใช้เป็นภาพหน้าจอโทรศัพท์ หรือ พิมพ์ออกมาได้
           </div>
-          <div className="w-full flex justify-between items-center bg-transparent py-3 md:px-4 px-2">
+          <div className="flex items-center justify-between w-full px-2 py-3 bg-transparent md:px-4">
             <div className="flex items-center">
               <img src="/images/section5/logo.svg" alt="" width={75} h={75} className="md:w-[75px] md:h-[75px] w-[60px] h-[60px] mx-auto" />
-              <div className="md:ml-4 ml-2">
-                <h2 className="md:text-2xl text-xl leading-none font-bold text-zinc-400">NORTHERN THAILAND FUNERAL</h2>
+              <div className="ml-2 md:ml-4">
+                <h2 className="text-xl font-bold leading-none md:text-2xl text-zinc-400">NORTHERN THAILAND FUNERAL</h2>
                 <p className="leading-none md:text-[1.25rem] text-base text-zinc-400">
                   Communication Arts & Design <br />
                   King Mongkut’s Institute of technology Ladkrabang
                 </p>
               </div>
             </div>
-            <div className="flex md:flex-row flex-col">
-              <div className="flex md:justify-start justify-end items-end md:mr-2 md:pb-2">
+            <div className="flex flex-col md:flex-row">
+              <div className="flex items-end justify-end md:justify-start md:mr-2 md:pb-2">
                 <a href="https://www.instagram.com/piggymonsterr" target="_blank" rel="noreferrer">
                   <img src="/icon/ig.svg" alt="" width={37} height={37} />
                 </a>
@@ -206,7 +205,7 @@ const Section5 = () => {
                 </a>
               </div>
               <div className="text-right">
-                <h3 className="leading-none md:text-2xl text-xl font-bold text-zinc-400">KITTICHA YOSKEAW</h3>
+                <h3 className="text-xl font-bold leading-none md:text-2xl text-zinc-400">KITTICHA YOSKEAW</h3>
                 <p className="leading-none md:text-[1.25rem] text-base text-zinc-400">kitticha_prik@hotmail.com</p>
                 <p className="leading-none md:text-[1.25rem] text-base text-zinc-400">089-022-4298</p>
               </div>

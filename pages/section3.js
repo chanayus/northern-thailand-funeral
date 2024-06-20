@@ -7,15 +7,12 @@ import ScrollTrigger from "gsap/dist/ScrollTrigger"
 
 import dynamic from "next/dynamic"
 import gsap from "gsap/dist/gsap"
-import { useTimelineContext } from "../providers/TimelineProvider"
 
 const HeaderParallax = dynamic(() => import("../components/HeaderParallax"), { loading: () => <></> })
 
 const Section3 = () => {
   const [panelStep, setPanelStep] = useState(0)
   gsap.registerPlugin(ScrollTrigger)
-
-  const { setTimelinePoint } = useTimelineContext()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -48,15 +45,15 @@ const Section3 = () => {
       </div>
       <div className="flex h-screen scroll-container max-w-screen hide-scrollbar overscroll-none" id="pin-section3">
         <div className="panel w-screen h-screen flex-shrink-0 bg-[url('/images/section3/horizon-1/bg-1.webp')] bg-no-repeat bg-cover relative">
-          <Panel1 setTimelinePoint={setTimelinePoint} setPanelStep={setPanelStep} panelStep={panelStep} />
+          <Panel1 setPanelStep={setPanelStep} panelStep={panelStep} />
         </div>
 
         <div className={`panel w-screen h-screen flex-shrink-0 bg-[url('/images/section3/horizon-1/bg-2.webp')] bg-no-repeat bg-cover relative`}>
-          <Panel2 setTimelinePoint={setTimelinePoint} panelStep={panelStep} />
+          <Panel2 panelStep={panelStep} />
         </div>
 
         <div className={`panel w-screen h-screen flex-shrink-0`}>
-          <Panel3 setTimelinePoint={setTimelinePoint} />
+          <Panel3 />
         </div>
       </div>
     </>

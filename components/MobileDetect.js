@@ -8,21 +8,21 @@ const MobileDetect = () => {
   useEffect(() => {
     setVisible(isMobile && window.matchMedia("(orientation: portrait)").matches)
 
-    window.addEventListener(
-      "orientationchange",
-      (e) => {
-        isMobile || !window.matchMedia("(orientation: portrait)").matches ? setVisible(true) : setVisible(false)
-      },
-      false
-    )
+    const detectOrientation = () => {
+      isMobile || !window.matchMedia("(orientation: portrait)").matches ? setVisible(true) : setVisible(false)
+    }
 
-    window.addEventListener(
-      "resize",
-      (e) => {
-        window.innerHeight > window.innerWidth ? setVisible(true) : setVisible(false)
-      },
-      false
-    )
+    const detectResize = () => {
+      window.innerHeight > window.innerWidth ? setVisible(true) : setVisible(false)
+    }
+    window.addEventListener("orientationchange", (e) => detectOrientation(), false)
+    window.addEventListener("resize", (e) => detectResize(), false)
+
+    return
+    ;() => {
+      window.removeEventListener("orientationchange", (e) => detectOrientation(), false)
+      window.removeEventListener("resize", (e) => detectResize(), false)
+    }
   }, [])
 
   return (
@@ -36,7 +36,7 @@ const MobileDetect = () => {
           className="fixed w-screen h-screen bg-black z-50 flex justify-center items-center bg-[url('/images/rotateBG.webp')] bg-cover "
           key={"Landscape Warning"}
         >
-          <h2 className="text-center text-3xl absolute top-[20%] cinzel-font text-light">Rotate Screen to Landscape</h2>
+          <h2 className="text-center md:text-3xl text-2xl absolute top-[20%] cinzel-font text-light">Rotate Screen to Landscape</h2>
           <div className="">
             <motion.img
               src="/images/iPhone.webp"

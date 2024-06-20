@@ -44,7 +44,7 @@ const Hud = () => {
           <AnimatePresence exitBeforeEnter>
             {scrollEnd && (
               <div className="absolute left-[-35%] top-[-35%]">
-                <PulseButton title={"Clics"} dark />
+                <PulseButton title={"Click"} dark />
               </div>
             )}
           </AnimatePresence>
@@ -53,7 +53,7 @@ const Hud = () => {
         </div>
       </div>
       <div className={`duration-1000 relative z-50 ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-        <button onClick={() => mute()} className="fixed top-[2%] right-[1%] z-50">
+        <button onClick={() => mute()} className="fixed hover:opacity-80 top-[2%] right-[1%] z-50">
           <img src={`/icon/${isMute ? "mute" : "sound"}.svg`} alt="" className="w-[3.5vw] h-[3.5vw] max-w-[3rem] max-h-[3rem]" />
         </button>
       </div>

@@ -1,15 +1,16 @@
 import { AnimatePresence, motion } from "framer-motion"
-import { useContext, useState } from "react"
+import { useState } from "react"
 
 import HeaderParallax from "../../components/HeaderParallax"
-import { IsEndContext } from "../../pages/_app"
+
 import styled from "styled-components"
 import { useRouter } from "next/router"
+import { useTimelineContext } from "../../providers/TimelineProvider"
 
 const Panel10 = () => {
   const router = useRouter()
   const [showBg, setShowBg] = useState(false)
-  const { setIsEnd, showCastle } = useContext(IsEndContext)
+  const { setIsEnd, showCastle } = useTimelineContext()
   return (
     <div className="w-full min-h-screen relative bg-[url('/images/section4/4.10/bg.webp')] bg-no-repeat bg-cover">
       <AnimatePresence>

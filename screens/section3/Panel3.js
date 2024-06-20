@@ -48,11 +48,12 @@ const Panel3 = () => {
 
   const dropVariant = {
     animate: {
-      y: [0, -190, 0],
+      y: ["0%", "-200%", "0%"],
       opacity: 1,
-      rotate: [0, -60, -45],
+      rotate: [0, -50, -45],
       transition: {
-        duration: 3,
+        duration: 2,
+        ease: [0.77, 0, 0.38, 1],
       },
     },
   }

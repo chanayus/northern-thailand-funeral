@@ -13,7 +13,7 @@ const PageTimeline = () => {
       exit={{ opacity: 0, x: -25 }}
       initial={{ opacity: 0, x: -25 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.75 }}
       className={`fixed w-full h-full pointer-events-none flex items-center px-4 z-50`}
     >
       <div>

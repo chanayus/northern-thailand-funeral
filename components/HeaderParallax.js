@@ -1,9 +1,9 @@
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 
-import Loader from "./Loader"
 import styled from "styled-components"
 import { useRouter } from "next/router"
+import LoadingScreen from "../screens/LoadingScreen"
 
 const HeaderParallax = ({ totalImage = 0, parallaxExclude, path, section = "", loader = true }) => {
   const [imgLoaded, setImgLoaded] = useState(0)
@@ -40,19 +40,7 @@ const HeaderParallax = ({ totalImage = 0, parallaxExclude, path, section = "", l
 
   return (
     <div className="w-full h-full duration-1000" onMouseMove={(e) => parallax(e)}>
-      <AnimatePresence exitBeforeEnter>
-        {imgLoaded < totalImage && router.asPath === "/" && loader && (
-          <motion.div
-            exit={{ opacity: 0 }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4 }}
-            className="fixed w-screen bg-black h-screen flex top-0 justify-center items-center z-50"
-          >
-            <Loader />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <AnimatePresence exitBeforeEnter>{imgLoaded < totalImage && router.asPath === "/" && loader && <LoadingScreen />}</AnimatePresence>
       {(imgLoaded === totalImage || router.asPath !== "/") && section !== 4 && (
         <Img
           src={`${path}0.gif`}

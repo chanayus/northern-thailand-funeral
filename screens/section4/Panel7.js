@@ -75,9 +75,7 @@ const Panel7 = () => {
                   setIsPlay(true)
                   !isPlay && sound[0].play()
                 }}
-              >
-                Play
-              </PulseButton>
+              />
             </div>
           )}
         </AnimatePresence>

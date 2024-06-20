@@ -82,26 +82,26 @@ const Section4 = () => {
       <div className="flex min-h-screen scroll-container max-w-screen hide-scrollbar overscroll-none" id="#pin-section4">
         <div className={`${panelStyle} min-w-[500vw] w-screen bg-[url('/images/section4/horizon/bg.webp')] bg-left bg-[length:500vw_100%]`}>
           <div className="basis-[100vw] h-full ">
-            <Panel1 setTimelinePoint={setTimelinePoint} />
+            <Panel1 />
           </div>
           <div className="basis-[100vw] h-full">
-            <Panel2 setTimelinePoint={setTimelinePoint} />
+            <Panel2 />
           </div>
           <div className="basis-[100vw] h-full">
-            <Panel3 setTimelinePoint={setTimelinePoint} />
+            <Panel3 />
           </div>
           <div className="basis-[200vw] h-full">
-            <Panel4 setTimelinePoint={setTimelinePoint} scrollTween={scrollTween} />
+            <Panel4 scrollTween={scrollTween} />
           </div>
           <div className="basis-[100vw] h-full">
-            <Panel5 setTimelinePoint={setTimelinePoint} scrollTween={scrollTween} />
+            <Panel5 scrollTween={scrollTween} />
           </div>
         </div>
       </div>
 
-      <Panel6 setTimelinePoint={setTimelinePoint} />
-      <Panel7 setTimelinePoint={setTimelinePoint} />
-      <Panel8 setTimelinePoint={setTimelinePoint} />
+      <Panel6 />
+      <Panel7 />
+      <Panel8 />
       {/* Panel 9 */}
       <div
         className="bg-[url('/images/section4/4.9/bg.webp')] bg-cover will-change-transform bg-no-repeat relative bg-center max-w-screen min-h-screen hide-scrollbar overscroll-none panel9"
@@ -134,7 +134,7 @@ const Section4 = () => {
           />
         </div>
       </div>
-      <Panel10 setTimelinePoint={setTimelinePoint} />
+      <Panel10  />
     </>
   )
 }

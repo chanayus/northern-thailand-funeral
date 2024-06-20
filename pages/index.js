@@ -1,14 +1,14 @@
 import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useState } from "react"
 
-import { BgMusicContext } from "./_app"
 import Loader from "../components/Loader"
 import PulseButton from "../components/PulseButton"
 import ScrollIcon from "../components/ScrollIcon"
 import styled from "styled-components"
-import { useContext } from "react"
+
 import { useRouter } from "next/router"
 import { useBgMusicContext } from "../providers/BgMusicProvider"
+import LoadingScreen from "../screens/LoadingScreen"
 
 const Home = () => {
   const router = useRouter()
@@ -21,7 +21,7 @@ const Home = () => {
     window.history.scrollRestoration = "manual"
     document.documentElement.style.overflow = "hidden"
     playing && stop()
-    setLoading(false)
+    setLoading(true)
     return () => {
       setLoading(null)
     }
@@ -42,18 +42,10 @@ const Home = () => {
   }
   return (
     <>
-      <div className={`relative ${showIntro ? "min-h-[100vh]" : "h-[200vh]"} `}>
+      <div className={`relative ${showIntro ? "min-h-[100vh]" : "min-h-[80rem] h-[200vh]"} `}>
         <AnimatePresence exitBeforeEnter>
           {loading ? (
-            <motion.div
-              exit={{ opacity: 0 }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5 }}
-              className="fixed w-full bg-black h-full flex top-0 justify-center items-center z-[49]"
-              key={"loader"}
-            >
-              <Loader />
+            <LoadingScreen key={"loader"}>
               <video
                 src="/video/bg.mp4"
                 width="0%"
@@ -65,14 +57,14 @@ const Home = () => {
                 className="hidden"
                 onLoadedData={() => onLoadVideo()}
               />
-            </motion.div>
+            </LoadingScreen>
           ) : showIntro && !loading ? (
             <motion.div
               exit={{ opacity: 0 }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1 }}
-              className="w-full flex flex-col justify-center space-y-8 overflow-hidden h-screen relative bg-[url('/images/index/bg.webp')] bg-no-repeat bg-cover"
+              className="w-full flex flex-col justify-center p-8 space-y-8 overflow-hidden min-h-screen relative bg-[url('/images/index/bg.webp')] bg-no-repeat bg-cover"
             >
               <motion.img
                 initial={{ y: 0 }}
@@ -84,13 +76,18 @@ const Home = () => {
               />
               <div className="flex flex-col items-center">
                 <h1 className="text-black text-xl cinzel-font mb-[15px] whitespace-nowrap">Best Experienced with sound</h1>
-                <PulseButton handle={() => handleIntro()} title="Enter" dark>
-                  Enter
-                </PulseButton>
+                <PulseButton handle={() => handleIntro()} title="Enter" dark />
               </div>
             </motion.div>
           ) : (
-            <motion.div key={"content"} exit={{ opacity: 0 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>
+            <motion.div
+              key={"content"}
+              onAnimationStart={() => window?.scroll(0, 0)}
+              exit={{ opacity: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1 }}
+            >
               <video
                 src="/video/bg.mp4"
                 width="100%"
@@ -108,7 +105,7 @@ const Home = () => {
                 <motion.div
                   initial={{ y: 0 }}
                   animate={{ y: 15 }}
-                  transition={{ duration: 1.5, repeat: Infinity, repeatType: "reverse" }}
+                  transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
                   className="w-full absolute bottom-[5%] text-center flex justify-center flex-col items-center"
                 >
                   <h2 className="mb-1 text-base font-bold text-black lg:text-2xl cinzel-font">SCROLL</h2>
@@ -119,7 +116,7 @@ const Home = () => {
                   src={gif}
                   alt=""
                   width="320"
-                  className="w-[40vw] lg:w-[52vw] max-w-[780px] min-w-[300px] mx-auto"
+                  className="mx-auto w-[min(45rem,38vw)] min-w-[20rem]"
                   initial={{ y: -7 }}
                   animate={{ y: 0 }}
                   transition={{ duration: 1.75, repeat: Infinity, repeatType: "reverse", delay: 3 }}
